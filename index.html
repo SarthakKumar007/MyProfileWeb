@@ -1,284 +1,334 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Sarthak Profile</title>
-    <link href="images/Sletter.png" rel="icon" />
-   <link href="MyProfile.css" rel="index"> <!--not getting linked-->
-
-   <div>
-    <style>
-        
-#back{
-    background-image: url("images/bg.png")
-}
-.top{
-    text-align:center;
-    background:rgb(186, 220, 17);
-}
-
-.id{
-    float:right;
-    border:2px solid rgb(255, 254, 254);         <!--necessary to give "solid" before color name?-->
-}
-
-.photo{
-    float:left;
-    margin-left:3%;
-    height:350px;
-    width:18%;
-    border:1px solid rgb(0, 0, 0);               <!--necessary to give "solid" before color name?-->
-}
-
-
-.name{
-    margin-left:4%;
-    height:80px;
-    width:18%;
-}
-
-.summary{
-    float:left;
-    width:75%;
-    margin-left:2%;  
-}
-
-.border{
-    border:2px solid black;
-}
-
-.soft{
-    text-align:center;
-    background:orangered;
-}
-
-.softlist{
-    color:rgb(0, 0, 0);
-    font-size:25px;
-
-}
-
-.tech{
-    background:rgb(0, 255, 234);
-    text-align:center;
-}
-
-
-#container{
-    display:inline-block
-}
-
-
-.hobbies{
-    background: rgb(0, 106, 255);
-    text-align:center;
-}
-
-.hblist{
-    color:rgb(0, 0, 0);
-    font-size:25px;
-}
-
-.map{
-    background:rgb(152, 93, 240);
-    text-align:center;
-}
-
-    </style>
-   </div>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swiggy Campus Run — prototype</title>
+<style>
+:root{--or:#FC8019;--or2:#FFF4EA;--dk:#1B1E24;--tx:#3D4152;--mu:#686B78;--gr:#1BA672;--grbg:#E8F7F0;--bd:#ECECEE;--bg:#F4F4F6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;background:#E9E6E2;color:var(--tx);min-height:100vh;display:flex;justify-content:center;align-items:flex-start;gap:28px;padding:28px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+.tabs{display:flex;gap:6px;background:#fff;padding:4px;border-radius:12px;box-shadow:0 1px 3px #0001}
+.tabs button{border:0;background:none;padding:8px 14px;border-radius:9px;font:600 13px inherit;color:var(--mu);cursor:pointer;font-family:inherit}
+.tabs button.on{background:var(--dk);color:#fff}
+.phone{width:390px;height:800px;background:#fff;border-radius:44px;border:10px solid #111;box-shadow:0 30px 60px #0003;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font:600 13px inherit;color:var(--dk);flex:none}
+.scr{flex:1;overflow-y:auto;display:none;flex-direction:column}
+.scr.on{display:flex}
+.top{padding:10px 18px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bd);flex:none}
+.top .back{border:0;background:none;font-size:20px;cursor:pointer;color:var(--dk)}
+.top h2{font-size:16px;color:var(--dk)}
+.top small{display:block;font-size:11.5px;color:var(--mu);font-weight:500}
+.pad{padding:16px 18px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--or);font-size:20px;letter-spacing:-.3px}
+.brand .pill{font-size:10px;background:var(--dk);color:#fff;border-radius:6px;padding:3px 6px;letter-spacing:.5px}
+.loc{font-size:12.5px;color:var(--mu);margin-top:4px}
+.loc b{color:var(--dk)}
+.hero{margin:14px 0;background:linear-gradient(135deg,#FC8019,#FF5F1F);border-radius:18px;padding:16px;color:#fff}
+.hero h3{font-size:19px;line-height:1.25}
+.hero p{font-size:12.5px;opacity:.92;margin-top:6px}
+.sec{font:700 12px inherit;letter-spacing:1px;color:var(--mu);margin:18px 0 10px;text-transform:uppercase}
+.run{border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer;transition:.15s}
+.run:hover{border-color:var(--or);box-shadow:0 4px 14px #fc801922}
+.run.closed{opacity:.5;cursor:default}
+.run .r1{display:flex;justify-content:space-between;align-items:center}
+.run .nm{font-weight:700;color:var(--dk);font-size:15px}
+.run .tm{font-size:12px;color:var(--mu)}
+.chip{font:700 11px inherit;padding:4px 8px;border-radius:20px;background:var(--grbg);color:#0E7A52}
+.chip.o{background:var(--or2);color:#C45F0A}
+.chip.g{background:#eee;color:var(--mu)}
+.bar{height:6px;background:#F0F0F2;border-radius:6px;margin:10px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);border-radius:6px;transition:width .5s}
+.run .r3{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}
+.run .r3 b{color:var(--dk)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:700 15px inherit;font-family:inherit;cursor:pointer;background:var(--or);color:#fff}
+.btn.sec2{background:var(--dk)}
+.btn.ghost{background:var(--or2);color:#C45F0A}
+.btn:disabled{background:#ccc}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foot{padding:12px 18px 18px;border-top:1px solid var(--bd);flex:none;background:#fff}
+/* chat */
+.chat{flex:1;padding:14px 14px 4px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.msg{max-width:85%;padding:10px 12px;border-radius:14px;font-size:13.5px;line-height:1.4}
+.msg.u{align-self:flex-end;background:var(--dk);color:#fff;border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:var(--bg);color:var(--dk);border-bottom-left-radius:4px}
+.tool{align-self:flex-start;font:12px "JetBrains Mono",Consolas,monospace;color:#0E7A52;background:var(--grbg);border-radius:8px;padding:5px 8px}
+.opt{border:1px solid var(--bd);background:#fff;border-radius:12px;padding:10px;margin-top:8px;cursor:pointer}
+.opt:hover{border-color:var(--or)}
+.opt b{color:var(--dk)}
+.opt .s{font-size:12px;color:var(--mu)}
+.inp{display:flex;gap:8px;padding:10px 14px 16px;border-top:1px solid var(--bd)}
+.inp input{flex:1;border:1px solid var(--bd);border-radius:12px;padding:11px;font:14px inherit;font-family:inherit}
+.inp button{border:0;background:var(--or);color:#fff;border-radius:12px;padding:0 14px;font-weight:700;cursor:pointer}
+/* squad */
+.rest{display:flex;gap:12px;align-items:center}
+.rest .img{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#ffb36b,#fc8019);display:grid;place-items:center;font-size:26px}
+.rest b{color:var(--dk);font-size:16px}
+.rest .s{font-size:12px;color:var(--mu)}
+.ladder{background:var(--or2);border-radius:14px;padding:12px;margin:14px 0}
+.ladder .h{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--dk)}
+.steps{display:flex;gap:6px;margin-top:10px}
+.steps div{flex:1;text-align:center;background:#fff;border-radius:9px;padding:6px 0;font-size:11px;color:var(--mu)}
+.steps div b{display:block;font-size:14px;color:var(--dk)}
+.steps div.on{background:var(--or);color:#fff}
+.steps div.on b{color:#fff}
+.mem{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.av{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:20px;padding:4px 10px 4px 4px;font-size:12px;color:var(--dk);animation:pop .35s}
+.av i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 11px inherit;font-style:normal}
+.av .pd{color:var(--gr);font-weight:700}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}
+.item b{font-size:14px;color:var(--dk)}
+.item .s{font-size:12px;color:var(--mu)}
+.veg{display:inline-block;width:11px;height:11px;border:1.5px solid var(--gr);border-radius:2px;position:relative;margin-right:5px;vertical-align:-1px}
+.veg:after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--gr)}
+.nv{border-color:#E23744}.nv:after{background:#E23744}
+.add{border:1px solid var(--or);color:var(--or);background:#fff;font-weight:800;border-radius:9px;padding:6px 14px;cursor:pointer;font-family:inherit}
+.qty{display:flex;align-items:center;gap:10px;border:1px solid var(--or);border-radius:9px;padding:4px 10px;color:var(--or);font-weight:800}
+.qty button{border:0;background:none;color:var(--or);font-weight:800;font-size:16px;cursor:pointer}
+.sum{font-size:13.5px}
+.sum div{display:flex;justify-content:space-between;padding:5px 0}
+.sum .t{border-top:1px dashed #ccc;margin-top:6px;padding-top:10px;font-weight:800;color:var(--dk);font-size:15px}
+.sum .sv{color:var(--gr);font-weight:600}
+.upi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.upi div{border:1px solid var(--bd);border-radius:12px;padding:12px;font-size:13px;font-weight:600;cursor:pointer;text-align:center}
+.upi div.on{border-color:var(--or);background:var(--or2)}
+/* track */
+.map{height:200px;background:#EAF0E6;position:relative;overflow:hidden;flex:none}
+.map svg{position:absolute;inset:0}
+.tl{padding:6px 0}
+.tl div{display:flex;gap:12px;padding:8px 0;font-size:13.5px;color:#aaa}
+.tl div i{width:14px;height:14px;border-radius:50%;border:2px solid #ccc;margin-top:2px;flex:none}
+.tl div.done{color:var(--dk)}
+.tl div.done i{background:var(--gr);border-color:var(--gr)}
+.tl div.now i{border-color:var(--or);background:var(--or);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 5px #fc801933}}
+.otp{background:var(--dk);color:#fff;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+.otp b{font-size:26px;letter-spacing:6px}
+.otp small{font-size:11px;opacity:.7;display:block}
+/* ops */
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi div{background:var(--bg);border-radius:14px;padding:12px}
+.kpi b{font-size:22px;color:var(--dk);display:block}
+.kpi span{font-size:11.5px;color:var(--mu)}
+.kpi .gr b{color:var(--gr)}
+table.ops{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+table.ops td,table.ops th{padding:8px 4px;border-bottom:1px solid var(--bd);text-align:left}
+table.ops th{color:var(--mu);font-weight:600}
+/* log */
+.log{width:420px;height:858px;background:#14161B;border-radius:18px;color:#cfd2d8;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 40px #0003;margin-top:46px}
+.log .lh{padding:14px 16px;border-bottom:1px solid #2a2d35;display:flex;justify-content:space-between;align-items:center}
+.log .lh b{color:#fff;font-size:14px}
+.log .lh span{font-size:11px;color:#8b8f99}
+.log .ls{flex:1;overflow-y:auto;padding:10px 12px;font:11.5px/1.5 "JetBrains Mono",Consolas,monospace}
+.le{border-left:2px solid #2E7D5B;padding:6px 10px;margin-bottom:8px;background:#1B1E24;border-radius:0 8px 8px 0;animation:pop .3s}
+.le.svc{border-color:#FC8019}
+.le .n{color:#7EE2B8;font-weight:700}
+.le.svc .n{color:#FFB36B}
+.le .a{color:#9aa0ab;white-space:pre-wrap;word-break:break-word}
+.le .r{color:#e2e4e8;white-space:pre-wrap;word-break:break-word;margin-top:3px}
+.legend{padding:10px 16px;border-top:1px solid #2a2d35;font-size:11px;color:#8b8f99;display:flex;gap:14px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:var(--dk);color:#fff;padding:11px 14px;border-radius:12px;font-size:13px;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;z-index:5}
+.toast.on{opacity:1;transform:none}
+.note{font-size:11.5px;color:var(--mu);text-align:center;max-width:390px}
+@media (max-width:900px){.log{display:none}body{padding:10px}}
+</style>
 </head>
+<body>
+<div class="stage">
+  <div class="tabs"><button class="on" data-view="student">Student app</button><button data-view="ops">Campus ops view</button><button id="reset">↺ Restart demo</button></div>
+  <div class="phone">
+    <div class="status"><span id="clock">8:06</span><span>5G ▮▮▮ 82%</span></div>
 
-<div id="Top">
-    <header>
-        <div class="top">
-            
-                <hr>
-                <h1>MY PROFILE</h1>
-                <hr>
-        </div>
-        <div class="id">
-            
-                <a href="#Summary">Summary</a>
-                <a href="#TechSkills">Technical Skills</a>
-                <a href="#SoftSkills">Soft Skills</a>
-                <a href="#Hobbies">Hobbies</a>
-                <a href="#Map">Location Map</a>
+    <!-- HOME -->
+    <section class="scr on" id="home">
+      <div class="pad">
+        <div class="brand">Swiggy <span class="pill">CAMPUS RUN</span></div>
+        <div class="loc">Delivering to <b>SIOM Nashik · Main Gate Drop Point</b> ▾</div>
+        <div class="hero"><h3>Order with your hostel.<br>Pay less. Walk once.</h3><p>One rider brings the whole Run to the Drop Point. The fuller the Run, the lower everyone's fee.</p></div>
+        <div class="sec">Today's Runs</div>
+        <div class="run closed"><div class="r1"><div><div class="nm">Lunch Run</div><div class="tm">Arrives 1:15 PM</div></div><span class="chip g">Delivered · 7 orders</span></div></div>
+        <div class="run" id="dinnerCard"><div class="r1"><div><div class="nm">Dinner Run 🍛</div><div class="tm">Arrives 8:45 PM · locks <b id="lockT">8:20 PM</b></div></div><span class="chip o" id="dinnerChip">Fee now ₹25</span></div>
+          <div class="bar"><i id="dinnerBar" style="width:33%"></i></div>
+          <div class="r3"><span><b id="dinnerN">2</b> orders joined</span><span id="dinnerNext">2 more → ₹19</span></div></div>
+        <div class="run" id="midCard"><div class="r1"><div><div class="nm">Midnight Run 🌙</div><div class="tm">Arrives 11:45 PM · locks 11:20 PM</div></div><span class="chip o">Fee now ₹35</span></div>
+          <div class="bar"><i style="width:8%"></i></div><div class="r3"><span><b>0</b> orders joined</span><span>Start it, get friends in</span></div></div>
+        <div class="row2" style="margin-top:14px"><button class="btn ghost" id="goAI">✨ Ask Run AI</button><button class="btn" id="goSquad">Start a Squad</button></div>
+        <p class="note" style="margin-top:12px">Solo ordering stays available any time from the regular Swiggy Food tab.</p>
+      </div>
+    </section>
 
-            
+    <!-- RUN AI -->
+    <section class="scr" id="ai">
+      <div class="top"><button class="back" data-go="home">←</button><div><h2>Run AI</h2><small>Plans your squad's order on Swiggy</small></div></div>
+      <div class="chat" id="chat"><div class="msg a">Hi! Tell me who's eating, your budget and when. I'll find the restaurant, build everyone's cart and book a Run.</div></div>
+      <div class="inp"><input id="aiIn" value="6 of us, ₹200 each, 2 veg, dinner by 9 PM"><button id="aiSend">Send</button></div>
+    </section>
+
+    <!-- SQUAD CART -->
+    <section class="scr" id="squad">
+      <div class="top"><button class="back" data-go="home">←</button><div><h2>Squad Cart · Dinner Run</h2><small>Arrives 8:45 PM at Main Gate · locks 8:20 PM</small></div></div>
+      <div class="pad" style="flex:1">
+        <div class="rest"><div class="img" id="rImg">🍛</div><div><b id="rName">Biryani Junction</b><div class="s" id="rMeta">North Indian, Biryani · 2.1 km · ★ 4.3</div></div></div>
+        <div class="ladder"><div class="h"><span>Run fee per person</span><span id="feeNow">₹25</span></div>
+          <div class="steps" id="steps"><div><b>₹35</b>solo</div><div class="on"><b>₹25</b>2-3</div><div><b>₹19</b>4-5</div><div><b>₹15</b>6+</div></div>
+          <div class="mem" id="mem"></div>
+          <button class="btn ghost" id="share" style="margin-top:8px;padding:10px;font-size:13px">🔗 Share Squad link to hostel WhatsApp</button>
         </div>
-    </header>
+        <div class="sec" style="margin-top:4px">Your items</div>
+        <div id="menu"></div>
+      </div>
+      <div class="foot"><button class="btn" id="toPay" disabled>Add items to continue</button></div>
+    </section>
+
+    <!-- PAY -->
+    <section class="scr" id="pay">
+      <div class="top"><button class="back" data-go="squad">←</button><div><h2>Pay your share</h2><small>Only your items. Friends pay for theirs.</small></div></div>
+      <div class="pad" style="flex:1">
+        <div class="sum" id="sum"></div>
+        <div class="sec">Pay with UPI</div>
+        <div class="upi"><div class="on">GPay</div><div>PhonePe</div><div>Paytm</div><div>Other UPI</div></div>
+        <p class="note" style="text-align:left">Run fee is fixed at lock time. If more friends join before 8:20 PM, the difference is refunded to Swiggy Money.</p>
+      </div>
+      <div class="foot"><button class="btn" id="payBtn">Pay ₹0</button></div>
+    </section>
+
+    <!-- TRACK -->
+    <section class="scr" id="track">
+      <div class="top"><button class="back" data-go="home">←</button><div><h2>Dinner Run · <span id="tN">6</span> orders</h2><small>1 rider · Main Gate Drop Point</small></div></div>
+      <div class="map"><svg viewBox="0 0 370 200" width="100%" height="200">
+        <rect width="370" height="200" fill="#EAF0E6"/>
+        <path d="M0 150 H370 M120 0 V200 M260 0 V200 M0 60 H370" stroke="#fff" stroke-width="12"/>
+        <rect x="270" y="72" width="90" height="70" rx="8" fill="#D9E6D2"/><text x="315" y="112" font-size="11" text-anchor="middle" fill="#3D4152" font-family="sans-serif">Campus</text>
+        <path id="route" d="M30 150 H120 V60 H260 V110" stroke="#FC8019" stroke-width="4" fill="none" stroke-dasharray="7 6"/>
+        <circle cx="30" cy="150" r="9" fill="#3D4152"/><text x="30" y="175" font-size="10" text-anchor="middle" fill="#3D4152" font-family="sans-serif">Restaurant</text>
+        <circle cx="260" cy="110" r="9" fill="#1BA672"/><text x="232" y="132" font-size="10" fill="#1BA672" font-family="sans-serif" font-weight="700">Drop Point</text>
+        <g id="rider"><circle r="12" fill="#FC8019"/><text y="5" font-size="13" text-anchor="middle">🛵</text></g>
+      </svg></div>
+      <div class="pad">
+        <div class="otp"><div><small>YOUR PICKUP OTP · BAG</small><b id="otp">4821</b></div><div style="text-align:right"><small>BAG LABEL</small><b style="font-size:20px;letter-spacing:1px" id="bag">B-1</b></div></div>
+        <div class="tl" id="tl"></div>
+      </div>
+    </section>
+
+    <!-- OPS -->
+    <section class="scr" id="ops">
+      <div class="top"><div><h2>Campus ops · SIOM Nashik</h2><small>Campus Captain + Swiggy city team view</small></div></div>
+      <div class="pad">
+        <div class="kpi"><div><b id="kO">7</b><span>Run orders today</span></div><div><b id="kR">1</b><span>rider trips (vs <b id="kS" style="display:inline;font-size:11.5px">7</b> solo)</span></div>
+          <div><b id="kA">7.0</b><span>avg orders per Run</span></div><div class="gr"><b id="kC">₹10.7</b><span>last-mile cost / order (solo ₹45)</span></div></div>
+        <div class="sec">Runs today</div>
+        <table class="ops"><tr><th>Run</th><th>Orders</th><th>Rider</th><th>Status</th></tr>
+          <tr><td>Lunch</td><td>7</td><td>1</td><td><span class="chip">Delivered</span></td></tr>
+          <tr><td>Dinner</td><td id="oD">6</td><td>1</td><td><span class="chip o" id="oDs">Filling</span></td></tr>
+          <tr><td>Midnight</td><td>6*</td><td>1</td><td><span class="chip g">Forecast</span></td></tr></table>
+        <p class="note" style="text-align:left;margin-top:8px">*Forecast from last 4 weeks of Midnight Runs. Cost model: ₹45 per trip + ₹5 per extra bag (pilot assumption).</p>
+        <div class="sec">Drop Point checklist</div>
+        <div class="tl"><div class="done"><i></i>Insulated rack stocked</div><div class="done"><i></i>Captain on shift 8:30–9:15 PM</div><div class="now"><i></i>Dinner Run arrives 8:45 PM</div></div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+  <p class="note">Prototype for Swiggy Food for Thought 2.0. Swiggy MCP calls are simulated with sample data and shown in the panel on the right; the same tool names and order of calls would run against mcp.swiggy.com/food.</p>
 </div>
 
-
-
-<body ID="back">
-
-<div ID="container" >
-    <!--Photo-->
-
-    <div class="photo">
-
-        <img src="Profilepic.jpg" alt="Sarthak kumar" title="Sarthak kumar" height="350px" width=100%>
-
-    </div>
-    
-
-    <!--Name-->
-    <div class="name">
-        <h1>SARTHAK KUMAR</h1>
-    </div>
-
-
-    <!--SUMMARY-->
-    <div id="Summary">
-        <div class="summary border">
-            
-            <h1>About Me</h1>
-            <hr>
-            <p style="font-size:25;">
-                I am a working professional having experience in Quality Engineer and Assurance (QEA) domain with
-                excellent communication skills. Clear understanding of Frontend,
-                Backend and Database concepts. An excellent teamplayer with good interpersonal skills and actively
-                looking
-                forward to work for a FullStack Web Developer role. I have a wide range of skills that include back-end
-                development using open source technologies (NodeJs, Python), front-end development (ReactJs, HTML5,
-                CSS3,
-                Javascript, Responsive, UX), Server Administrator(AWS/Azure) and database(MongoDB,Mysql).
-            </p>
-        </div>
-    </div>
+<div class="log">
+  <div class="lh"><b>Swiggy MCP activity</b><span>mcp.swiggy.com/food · simulated</span></div>
+  <div class="ls" id="log"></div>
+  <div class="legend"><span><i style="background:#2E7D5B"></i>Swiggy MCP tool</span><span><i style="background:#FC8019"></i>Campus Run service (new)</span></div>
 </div>
 
-    <!--Technical SKILLS-->  <!--DOUBT, considering div of summary as well, not coming on top if clicking on id at top-->
-    <div id="TechSkills">
-        <hr>
-        <div class="tech">
-            <hr>
-            <h1>Technical Skills</h1>
-            <hr>
-        </div>
-        
-        
-        <div style="text-align: center">
-            <span>
-                <img src="images/HTML5_logo.png" alt="HTMLlogo" title="HTML" Height="150px" Width="150px" />
-                <img src="images/CSS_logo.png" alt="CSSlogo" title="CSS" Height="150px" Width="110px" />
-                <img src="images/JS.png" alt="Javascriptlogo" title="Javascript" Height="120px" Width="120px" />
-                <img src="images/bootstrap_logo.png" alt="Bootstraplogo" title="Bootstrap" Height="150px"
-                    Width="150px" />
-                <img src="images/Python-logo-notext.svg.png" alt="Pythonlogo" title="Python" Height="150px"
-                    Width="150px" />
-                <img src="images/reactjs.png" alt="ReactJSlogo" title="React" Height="150px" Width="150px" />
-                <img src="images/Express.png" alt="Expresslogo" title="Express" Height="150px" Width="150px" />
-                <img src="images/Mongo.png" alt="MongoDBlogo" title="MongoDB" Height="150px" Width="300px" />
-                <img src="images/SQLlogo.png" alt="SQLlogo" title="SQL" Height="150px" Width="150px" />
-                <img src="images/Javalogo.png" alt="Javalogo" title="Java" Height="150px" Width="150px" />
-                <img src="images/Power-BI-Logo.png" alt="PowerBilogo" title="PowerBi" Height="150px" Width="150px" />
-            </span>
-        </div>
-    </div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const FEES=[[1,35],[2,25],[4,19],[6,15]];
+const fee=n=>FEES.filter(f=>n>=f[0]).pop()[1];
+const RESTS={
+  bj:{id:"rst_48213",name:"Biryani Junction",emoji:"🍛",meta:"North Indian, Biryani · 2.1 km · ★ 4.3",eta:32,
+    menu:[["Veg Dum Biryani",169,1],["Paneer Tikka Roll",129,1],["Chicken Dum Biryani",219,0],["Egg Biryani",179,0],["Gulab Jamun (2)",59,1]]},
+  gb:{id:"rst_51907",name:"Green Bowl Café",emoji:"🥗",meta:"Healthy, Bowls · 1.6 km · ★ 4.4",eta:28,
+    menu:[["Rajma Rice Bowl",149,1],["Paneer Burrito Bowl",189,1],["Chicken Teriyaki Bowl",219,0],["Cold Coffee",99,1]]},
+  mm:{id:"rst_39066",name:"Midnight Maggi Co.",emoji:"🍜",meta:"Snacks, Chinese · 0.9 km · ★ 4.1",eta:22,
+    menu:[["Cheese Masala Maggi",99,1],["Veg Hakka Noodles",139,1],["Chilli Chicken",189,0],["Masala Chai",39,1]]}
+};
+const FRIENDS=[["Aarav","#6C5CE7"],["Diya","#E84393"],["Kabir","#00A8A8"],["Meera","#E17055"],["Rohan","#0984E3"]];
+let S;
+function init(){S={rest:"bj",cart:{},members:[["You","#FC8019",false]],paid:false,n:2};$("#log").innerHTML="";$("#chat").innerHTML='<div class="msg a">Hi! Tell me who\'s eating, your budget and when. I\'ll find the restaurant, build everyone\'s cart and book a Run.</div>';
+  updHome();go("home");log("get_addresses","{}",'[{ addressId:"adr_campus_gate1", label:"SIOM Nashik · Main Gate Drop Point", type:"CAMPUS_DROP" }]');
+  log("campus_run.list_runs",'{ campusId:"cmp_nsk_014", date:"today" }',"3 Runs · Dinner: 2 orders, locks 20:20",1);}
+function log(name,args,res,run){const d=document.createElement("div");d.className="le"+(run?" svc":"");d.innerHTML=`<div class="n">${run?"⬢":"▶"} ${name}</div><div class="a">${args}</div>${res?`<div class="r">← ${res}</div>`:""}`;$("#log").appendChild(d);$("#log").scrollTop=1e6}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
+function go(id){$$(".scr").forEach(s=>s.classList.toggle("on",s.id===id))}
+function updHome(){const n=S.n;$("#dinnerN").textContent=n;$("#dinnerChip").textContent="Fee now ₹"+fee(n);$("#dinnerBar").style.width=Math.min(100,n/6*100)+"%";
+  const nx=FEES.find(f=>f[0]>n);$("#dinnerNext").textContent=nx?`${nx[0]-n} more → ₹${nx[1]}`:"Lowest fee unlocked 🎉";$("#oD").textContent=n;}
+$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+$("#dinnerCard").onclick=()=>openSquad();
+$("#goSquad").onclick=()=>openSquad();
+$("#goAI").onclick=()=>{go("ai")};
+$("#midCard").onclick=()=>toast("Midnight Run opens for orders at 10:00 PM");
+$$(".tabs button[data-view]").forEach(b=>b.onclick=()=>{$$(".tabs button[data-view]").forEach(x=>x.classList.toggle("on",x===b));if(b.dataset.view==="ops"){go("ops");log("campus_run.ops_summary",'{ campusId:"cmp_nsk_014" }',"runs:3 · orders:"+(7+S.n+6)+" · riderTrips:3",1)}else go(S.paid?"track":"home")});
+$("#reset").onclick=init;
 
-    <!--Soft Skills-->
-    <div id="SoftSkills">
-        <div class="soft">
-            <hr>
-            <h1>Soft Skills</h1>
-            <hr>
-        </div>
+// ---------- Run AI ----------
+$("#aiSend").onclick=runAI;$("#aiIn").onkeydown=e=>{if(e.key==="Enter")runAI()};
+function bubble(cls,html){const d=document.createElement("div");d.className=cls;d.innerHTML=html;$("#chat").appendChild(d);$("#chat").scrollTop=1e6;return d}
+async function runAI(){const q=$("#aiIn").value.trim();if(!q)return;$("#aiIn").value="";bubble("msg u",q);
+  const steps=[["search_restaurants",'{ addressId:"adr_campus_gate1", query:"dinner", maxDeliveryTime:45 }',"14 restaurants open · 3 fit ₹200/person with veg options"],
+    ["search_menu",'{ restaurantIds:["rst_48213","rst_51907","rst_39066"], vegOnly:false, maxPrice:200 }',"36 dishes ≤ ₹200 · 15 veg"],
+    ["fetch_food_coupons",'{ restaurantId:"rst_48213" }','[{ code:"CAMPUSRUN", desc:"Flat ₹30 off on Run orders above ₹149" }]']];
+  for(const [n,a,r] of steps){bubble("tool","⚙ "+n);log(n,a,r);await wait(650)}
+  log("campus_run.quote",'{ slot:"dinner", expectedOrders:6 }',"fee ₹15/person at 6 orders · arrives 20:45",1);await wait(400);
+  const m=bubble("msg a",`Dinner Run arrives <b>8:45 PM</b>, well before 9. With 6 of you the Run fee drops to <b>₹15 each</b>. Best fits for ₹200/person:`);
+  Object.entries(RESTS).forEach(([k,r])=>{const veg=r.menu.filter(x=>x[2])[0],nv=r.menu.find(x=>!x[2]);const o=document.createElement("div");o.className="opt";
+    o.innerHTML=`<b>${r.emoji} ${r.name}</b><div class="s">${r.meta}</div><div class="s" style="margin-top:4px">4 × ${nv[0]} ₹${nv[1]} · 2 × ${veg[0]} ₹${veg[1]} · CAMPUSRUN −₹30</div>`;
+    o.onclick=()=>{S.rest=k;S.cart={};log("get_restaurant_menu",`{ restaurantId:"${r.id}" }`,r.menu.length+" items");bubble("msg u","Go with "+r.name);setTimeout(()=>{bubble("msg a","Done. Squad Cart created and a link is ready for your group. Each person adds and pays for their own items.");log("campus_run.create_squad",`{ slot:"dinner", restaurantId:"${r.id}" }`,'squadId:"sq_7Hk2" · link:swig.gy/run/7Hk2',1);setTimeout(openSquad,900)},500)};m.appendChild(o)});
+}
 
-        <div class="softlist">
-            <ul>
-                <li>Problem Solving</li>
-                <li>Critical Thinking</li>
-                <li>Flexibility</li>
-                <li>Analytical Skills</li>
-                <li>Time Management</li>
-                <li>Negotiation skills</li>
-                <li>Creative thinking</li>
-                <li>Adaptibility</li>
-                <li>Decision Making</li>
-            </ul>
-        </div>
-    </div>
+// ---------- Squad ----------
+function openSquad(){const r=RESTS[S.rest];$("#rName").textContent=r.name;$("#rMeta").textContent=r.meta;$("#rImg").textContent=r.emoji;
+  if(!$("#log").textContent.includes("get_restaurant_menu"))log("get_restaurant_menu",`{ restaurantId:"${r.id}" }`,r.menu.length+" items");
+  renderMenu();renderMem();go("squad")}
+function renderMem(){const m=$("#mem");m.innerHTML="";S.members.forEach(([n,c,p])=>{m.innerHTML+=`<div class="av"><i style="background:${c}">${n[0]}</i>${n}${p?' <span class="pd">✓ paid</span>':""}</div>`});
+  if(S.n>S.members.length)m.innerHTML+=`<div class="av"><i style="background:#93959F">+${S.n-S.members.length}</i>from other rooms</div>`;
+  const f=fee(S.n);$("#feeNow").textContent="₹"+f;$$("#steps div").forEach((d,i)=>d.classList.toggle("on",FEES[i][1]===f));updHome();updPay()}
+function renderMenu(){const r=RESTS[S.rest];$("#menu").innerHTML=r.menu.map((x,i)=>{const q=S.cart[i]||0;return `<div class="item"><div><span class="veg ${x[2]?"":"nv"}"></span><b>${x[0]}</b><div class="s">₹${x[1]}</div></div>${q?`<div class="qty"><button data-d="-1" data-i="${i}">−</button>${q}<button data-d="1" data-i="${i}">+</button></div>`:`<button class="add" data-d="1" data-i="${i}">ADD</button>`}</div>`}).join("");
+  $$("#menu [data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.cart[i]=Math.max(0,(S.cart[i]||0)+ +b.dataset.d);if(!S.cart[i])delete S.cart[i];
+    const items=Object.entries(S.cart).map(([k,q])=>`{ itemId:"itm_${r.id.slice(4)}_${k}", qty:${q} }`).join(", ");
+    log("update_food_cart",`{ restaurantId:"${r.id}", squadId:"sq_7Hk2", member:"you", items:[${items}] }`,"cart ₹"+itemTotal());renderMenu();updPay()})}
+function itemTotal(){const r=RESTS[S.rest];return Object.entries(S.cart).reduce((a,[i,q])=>a+r.menu[i][1]*q,0)}
+$("#share").onclick=async()=>{toast("Link shared to 'Hostel B · 2nd floor' group");log("campus_run.share_link",'{ squadId:"sq_7Hk2", channel:"whatsapp" }',"link opened by 4 people",1);
+  for(const f of FRIENDS.slice(0,4)){await wait(900);if(S.members.some(m=>m[0]===f[0]))continue;S.members.push([f[0],f[1],false]);S.n++;renderMem();log("campus_run.join",`{ squadId:"sq_7Hk2", member:"${f[0]}" }`,`orders:${S.n} · fee ₹${fee(S.n)}`,1);toast(`${f[0]} joined · fee now ₹${fee(S.n)}`)}
+  for(let i=1;i<S.members.length;i++){await wait(700);S.members[i][2]=true;renderMem();log("place_food_order",`{ squadId:"sq_7Hk2", member:"${S.members[i][0]}", paymentMethod:"UPI" }`,"PENDING_PAYMENT → paid")}};
+function updPay(){const t=itemTotal(),f=fee(S.n),cp=t>=149?30:0,tax=Math.round((t-cp)*0.05),tot=t+f+tax-cp;
+  const b=$("#toPay");b.disabled=!t;b.textContent=t?`Continue · ₹${t} · fee ₹${f}`:"Add items to continue";
+  $("#sum").innerHTML=`<div><span>Your items</span><span>₹${t}</span></div><div><span>Run fee (${S.n} orders)</span><span>₹${f}</span></div><div class="sv"><span>You save vs solo delivery</span><span>−₹${35-f}</span></div>${cp?`<div class="sv"><span>CAMPUSRUN coupon</span><span>−₹${cp}</span></div>`:""}<div><span>Taxes (5% GST)</span><span>₹${tax}</span></div><div class="t"><span>Your share</span><span>₹${tot}</span></div>`;
+  $("#payBtn").textContent=`Pay ₹${tot} with UPI`;S.total=tot;S.cp=cp}
+$("#toPay").onclick=()=>{log("get_food_cart",'{ squadId:"sq_7Hk2", member:"you" }',"items ₹"+itemTotal());if(S.cp)log("apply_food_coupon",'{ code:"CAMPUSRUN" }',"−₹30 applied");log("get_payment_options",'{ cartId:"cart_you_7Hk2" }',"UPI: GPay, PhonePe, Paytm · Swiggy Money");go("pay")};
+$$(".upi div").forEach(d=>d.onclick=()=>{$$(".upi div").forEach(x=>x.classList.toggle("on",x===d))});
+$("#payBtn").onclick=async()=>{const b=$("#payBtn");b.disabled=true;b.textContent="Waiting for UPI approval…";
+  log("place_food_order",'{ cartId:"cart_you_7Hk2", addressId:"adr_campus_gate1", paymentMethod:"UPI", runId:"run_dinner_1812" }','{ status:"PENDING_PAYMENT", orderId:"ord_99120" }');await wait(900);
+  log("check_payment_status",'{ orderId:"ord_99120" }','{ terminal:false, msg:"awaiting approval" }');await wait(900);
+  log("check_payment_status",'{ orderId:"ord_99120" }','{ terminal:true, status:"SUCCESS" }');await wait(500);
+  log("confirm_order",'{ orderId:"ord_99120" }','{ status:"CONFIRMED", runId:"run_dinner_1812" }');
+  S.paid=true;S.members[0][2]=true;if(S.n<6){S.n=6}b.disabled=false;toast("Paid! You're in the Dinner Run");startTrack()};
 
-    <!--HOBBIES-->
-    <div id="Hobbies">
-        
-        <div class="hobbies">
-            <hr>
-            <h1>Hobbies</h1>
-            <hr>
-        </div>
-        
-        <div class="hblist">
-            <ul>
-                <li>Photography</li>
-                <li>Painting</li>
-                <li>Cooking</li>
-                <li>Beatboxing</li>
-                <li>Traveling</li>
-                <li>Reading</li>
-            </ul>
-        </div>
-    </div>
-    <!--Adding Google Map-->
-    <div id="Map">
-        
-        <div class="map">
-            <hr>
-            <h1>Location Map</h1>
-            <hr>
-        </div>
-        
-        <div>
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3649.6219306217668!2d86.42663571534565!3d23.832039491568814!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f6bbc47265501d%3A0x5a6e7a8817338022!2sBlue%20Diamond%20Apartment!5e0!3m2!1sen!2sin!4v1676825031519!5m2!1sen!2sin"
-                width="2000" height="350" style="border:0;" allowfullscreen="" loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
-    </div>
-
-    
+// ---------- Track ----------
+async function startTrack(){go("track");$("#tN").textContent=S.n;$("#otp").textContent=String(1000+Math.floor(Math.random()*9000));
+  const st=["Run locked at 8:20 PM · "+S.n+" orders, 1 ticket to restaurant","Restaurant preparing the Run","Rider picked up "+S.n+" sealed bags","Rider at Main Gate Drop Point","Collected · rate your Run"];
+  const tl=$("#tl");const rend=k=>tl.innerHTML=st.map((s,i)=>`<div class="${i<k?"done":i===k?"now":""}"><i></i>${s}</div>`).join("");
+  log("campus_run.lock",'{ runId:"run_dinner_1812" }',`${S.n} orders → 1 batched ticket, 1 rider`,1);$("#oDs").textContent="Locked";$("#oDs").className="chip";
+  const path=$("#route"),L=path.getTotalLength(),rider=$("#rider");const mv=p=>{const pt=path.getPointAtLength(L*p);rider.setAttribute("transform",`translate(${pt.x},${pt.y})`)};mv(0);
+  rend(0);await wait(1400);rend(1);log("track_food_order",'{ orderId:"ord_99120" }','{ state:"FOOD_PREPARATION", eta:"20:45" }');await wait(1600);
+  rend(2);log("get_food_delivery_status",'{ orderId:"ord_99120" }','{ state:"PICKED_UP", riderBags:'+S.n+', eta:"8 min" }');
+  for(let p=0;p<=1;p+=.02){mv(p);await wait(60)}rend(3);log("track_food_order",'{ orderId:"ord_99120" }','{ state:"ARRIVED_AT_DROP_POINT" }');toast("Your Run is at Main Gate. Show OTP to collect bag B-1");
+  await wait(2200);rend(4);log("get_food_order_details",'{ orderId:"ord_99120" }','{ state:"DELIVERED", bag:"B-1" }');log("campus_run.close",'{ runId:"run_dinner_1812" }',`trips saved: ${S.n-1} · cost/order ₹${((45+5*(S.n-1))/S.n).toFixed(1)}`,1);
+  $("#oDs").textContent="Delivered";$("#kO").textContent=7+S.n;$("#kS").textContent=7+S.n;$("#kR").textContent=2;$("#kA").textContent=((7+S.n)/2).toFixed(1);$("#kC").textContent="₹"+((45+5*6+45+5*(S.n-1))/(7+S.n)).toFixed(1)}
+// clock
+setInterval(()=>{},1000);
+init();
+</script>
 </body>
-<hr>
-<hr>
-<Footer>
-    <div>
-        <span style="float:right">
-
-            <!--Gmail-->
-            <a href="mailto:sarthakkumar0701@gmail.com" target="_blank">
-                <img src="images/Gmail_Logo_512px.png" alt="Gmail_logo" title="Gmail" Height="30px" Width="30px" />
-            </a>
-            <!--LinkedIn-->
-            <a href="https://www.linkedin.com/in/sarthak-kumar-5198a4180" target="_blank">
-                <img src="images/Linkedin_logo.png" alt="LinkedIn_logo" title="Linkedin" Height="30px" Width="30px" />
-            </a>
-            <!--Github-->
-            <a href="https://github.com/SarthakKumar007" target="_blank">
-                <img src="images/Github_logo.png" alt="Github_logo" title="Github" Height="30px" Width="30px" />
-            </a>
-            <!--Stackoverflow-->
-            <a href="https://stackoverflow.com/users/21198364/sarthak-kumar" target="_blank">
-                <img src="images/768px-Stack_Overflow_icon.svg.png" alt="Stackoverflow_logo" title="Stackoverflow"
-                    Height="30px" Width="30px" />
-            </a>
-            <!--Instagram-->
-            <a href="https://instagram.com/real._._world?igshid=ZDdkNTZiNTM=" target="_blank">
-                <img src="images/insta.png" alt="insta_logo" title="Instagram" Height="30px" Width="30px" />
-            </a>
-            <!--Twitter-->
-            <a href="https://twitter.com/Sarthak_0701" target="_blank">
-                <img src="images/twitter-logo-vector-png-clipart-1.png" alt="Twitter_logo" title="Twitter" Height="30px"
-                    Width="30px" />
-            </a>
-
-        </span>
-    </div>
-    <div>
-        <a href="#Top">
-            <img src="images/Arrow_up.png" alt="B2T_button" title="Back to Top" Height="30px" width="30px" />
-        </a>
-    </div>
-</Footer>
-
 </html>
